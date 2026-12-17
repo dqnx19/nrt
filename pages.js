@@ -1,99 +1,57 @@
-import * as vorxel from "https://vorxel.nether.click/vorxel.js";
+import * as vorxel from "https://vorxel.nether.click/vorxel/vorxel.js";
 
-vorxel.setAttribute({ selector: "html", attribute: "lang", value: "en" })
+import * as App from "https://web-ui.nether.click/components/js/App.js";
+import * as Heading from "https://web-ui.nether.click/components/js/Heading.js";
+import * as Cards from "https://web-ui.nether.click/components/js/Cards.js";
+import * as Tabs from "https://web-ui.nether.click/components/js/Tabs.js";
+import * as DetailsPanel from "https://web-ui.nether.click/components/js/DetailsPanel.js";
+import * as Header from "https://web-ui.nether.click/components/js/Header.js";
+import * as Main from "https://web-ui.nether.click/components/js/Main.js";
+import * as Footer from "https://web-ui.nether.click/components/js/Footer.js";
+import * as TrainFormation from "https://web-ui.nether.click/components/js/TrainFormation.js";
+import * as Table from "https://web-ui.nether.click/components/js/Table.js";
+
+
+App.useStyles();
+Heading.useStyles();
+Cards.useStyles();
+Tabs.useStyles();
+DetailsPanel.useStyles();
+Header.useStyles();
+Main.useStyles();
+Footer.useStyles();
+TrainFormation.useStyles();
+Table.useStyles();
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
-const css = [
-    "https://web-ui.nether.click/fonts/lexend/lexend.css",
+const pages = await fetch("json/pages.json").then(data => data.json());
 
-    "https://web-ui.nether.click/components/css/all.css",
-    "https://web-ui.nether.click/components/css/app-drawer.css",
-
-    "https://web-ui.nether.click/components/css/body.css",
-    "https://web-ui.nether.click/components/css/button.css",
-
-    "https://web-ui.nether.click/components/css/cards.css",
-
-    "https://web-ui.nether.click/components/css/details-panel.css",
-
-    "https://web-ui.nether.click/components/css/footer.css",
-    "https://web-ui.nether.click/components/css/form.css",
-
-    "https://web-ui.nether.click/components/css/grouped-list.css",
-
-    "https://web-ui.nether.click/components/css/header.css",
-    "https://web-ui.nether.click/components/css/headings.css",
-
-    "https://web-ui.nether.click/components/css/lists.css",
-
-    "https://web-ui.nether.click/components/css/main.css",
-
-    "https://web-ui.nether.click/components/css/section.css",
-    "https://web-ui.nether.click/components/css/services-icons.css",
-
-    "https://web-ui.nether.click/components/css/table.css",
-
-    "https://web-ui.nether.click/components/css/tabs.css",
-    "https://web-ui.nether.click/components/css/timeline.css",
-
-    "https://web-ui.nether.click/components/css/train-formation.css",
-]
-
-css.forEach(async file => {
-    await vorxel.importCSS({ href: file })
+App.create({
+    lang: "en",
+    theme: "dark",
+    font: "fredoka"
 })
 
-const js = [
-    "https://nether.click/js/import-app-drawer.js",
-    "https://nether.click/js/import-app-check.js",
-
-    "https://web-ui.nether.click/components/js/app-drawer.js",
-    "https://web-ui.nether.click/components/js/tabs.js",
-    "https://web-ui.nether.click/components/js/timeline.js",
-    "https://web-ui.nether.click/components/js/headings.js",
-    "https://web-ui.nether.click/components/js/cards.js",
-    "https://web-ui.nether.click/components/js/details-panel.js",
-
-    "https://web-ui.nether.click/lib/marked.js",
-]
-
-js.forEach(async file => {
-    await vorxel.importJS({ src: file })
-})
-
-const pages = await fetch("json/pages.json").then(r => r.json());
-
-const elements = ["header", "main", "footer"]
-elements.forEach(async element => {
-    await vorxel.createElement({
-        parent: document.body,
-        element: element
-    });
-})
-
-vorxel.setHTML({
-    selector: "header",
-    content: `
-        <div class="app-drawer-wrapper"></div>
-        <button onclick="showHome()" class="logo">
-            <img src="img/icons/logo.svg" alt="">
-        </button>
-`})
-
-vorxel.setHTML({
-    selector: "footer",
-    content: `
-        <button onclick="showHome()" title="shows home page">
-            <img src="img/icons/logo.svg" alt="home page link icon">
-        </button>`
-        +
-        pages.map(element => `
-            <button onclick="${element.func}" title="shows ${element.name} page">
-                <img src="img/links-icons/${element.techname}.svg" alt="${element.name} page link icon">
-            </button>
-        `).join("")
+Header.create({
+    logo: "img/icons/logo.svg"
 });
+Main.create();
+Footer.create({
+    screens: [
+        { image: "img/icons/logo.svg", onclick: () => showHome() },
+        { image: "img/links-icons/account.svg", onclick: () => showAccount() },
+        { image: "img/links-icons/connection-types.svg", onclick: () => showConnectionTypes() },
+        { image: "img/links-icons/vehicles.svg", onclick: () => showVehicles() },
+        { image: "img/links-icons/services.svg", onclick: () => showServices() },
+        { image: "img/links-icons/fare.svg", onclick: () => showFare() },
+        { image: "img/links-icons/about.svg", onclick: () => showAbout() },
+        { image: "img/links-icons/help.svg", onclick: () => showHelp() }
+    ]
+});
+
+import { setAppDrawerContent } from "https://nether.click/js/import-app-drawer.js"
+setAppDrawerContent();
 
 window.showHome = showHome;
 window.showAccount = showAccount;
@@ -110,32 +68,31 @@ async function showHome() {
     vorxel.setHTML({
         selector: "main",
         content: ""
-    })
+    });
 
-    nwui.headings.create({
+    Heading.create({
         level: 1,
         parent: "main",
         content: "Welcome to NRT!"
     })
 
-    nwui.cards.create({
+    Cards.create({
         parent: "main",
-        id: "links"
+        id: "links",
+        cards: []
     })
 
-    const db = await fetch("json/pages.json").then(r => r.json());
-
-    db.forEach(element => {
-        nwui.cards.addCard({
+    pages.forEach(element => {
+        Cards.addCard({
             onclick: element.func,
             image: `img/links-icons/${element.techname}.svg`,
-            heading: `${element.name}`,
-            parent: "#links"
+            heading: element.name,
+            parent: "links"
         })
     });
 }
 
-async function showAccount() {
+function showAccount() {
     vorxel.scrollUp();
     vorxel.setTitle({ title: "Account - Nether Republic Transport" });
     vorxel.setHTML({
@@ -143,14 +100,11 @@ async function showAccount() {
         content: ""
     })
 
-    nwui.headings.create({
+    Heading.create({
         level: 1,
         parent: "main",
         content: "Account"
     })
-
-    const response = await fetch("/api/status");
-    console.log(response)
 }
 
 async function showConnectionTypes() {
@@ -161,32 +115,32 @@ async function showConnectionTypes() {
         content: ""
     })
 
-    nwui.headings.create({
+    Heading.create({
         level: 1,
         parent: "main",
         content: "Connection Types"
     });
 
-    nwui.tabs.create({
+    Tabs.create({
+        parent: "main",
         id: "connection-types",
-        parent: "main"
+        tabs: []
     });
 
     const db = await fetch("json/connection-types.json").then(r => r.json());
 
     db.forEach(element => {
-        nwui.tabs.addTab({
+        const tab = `.tabs .contents .content[data-id="${element.techname}"]`;
+
+        Tabs.addTab({
             id: element.techname,
             title: element.name,
-            image: `img/connections/${element.techname}.svg`,
-            parent: "#connection-types",
+            parent: "connection-types",
             innerHTML: ""
         });
-    });
 
-    db.forEach(element => {
-        nwui.detailsPanel.create({
-            parent: `#${element.techname}`,
+        DetailsPanel.create({
+            parent: tab,
             details: [
                 {
                     image: "img/connection-icons/stops-at.svg",
@@ -203,10 +157,6 @@ async function showConnectionTypes() {
             ]
         });
     });
-
-    nwui.tabs.displayTab({
-        selector: `#${db[0].techname}`
-    });
 }
 
 async function showVehicles() {
@@ -220,29 +170,30 @@ async function showVehicles() {
     const db = await fetch("json/vehicles.json").then(r => r.json());
     const services = await fetch("json/services.json").then(r => r.json());
 
-    nwui.headings.create({
+    Heading.create({
         level: 1,
         parent: "main",
         content: "Vehicles"
     });
 
-    nwui.tabs.create({
+    Tabs.create({
         id: "vehicles",
-        parent: "main"
+        parent: "main",
+        tabs: []
     });
 
     db.forEach(element => {
-        nwui.tabs.addTab({
+        const tab = `.tabs .contents .content[data-id="${element.techname}"]`;
+
+        Tabs.addTab({
             id: element.techname,
             title: element.name,
-            parent: "#vehicles",
+            parent: "vehicles",
             innerHTML: ``
         });
-    });
 
-    db.forEach(element => {
-        nwui.detailsPanel.create({
-            parent: `#${element.techname}`,
+        DetailsPanel.create({
+            parent: tab,
             details: [
                 {
                     image: "img/vehicles-icons/vehicle-class.svg",
@@ -254,30 +205,25 @@ async function showVehicles() {
                 }
             ]
         });
-    });
 
-    db.forEach(element => {
-        nwui.detailsPanel.create({
+        DetailsPanel.create({
             id: `${element.techname}-services`,
-            parent: `#${element.techname}`
-        })
+            parent: tab
+        });
 
         element.services.forEach(service => {
             const serviceData = services.find(s => s.techname === service);
 
-            nwui.detailsPanel.addDetail({
-                parent: `#${element.techname}-services`,
+            DetailsPanel.addDetail({
+                parent: `${element.techname}-services`,
                 image: `img/services/${service}.svg`,
                 text: serviceData ? serviceData.name : service
             })
         })
-    });
-
-    db.forEach(element => {
 
         const formationDiv = document.createElement("div");
         formationDiv.className = "formation"
-        document.querySelector(`#${element.techname}`).appendChild(formationDiv)
+        document.querySelector(`.content[data-id=${element.techname}]`).appendChild(formationDiv)
 
         element.formation.forEach(unit => {
             const div = document.createElement("div");
@@ -286,10 +232,6 @@ async function showVehicles() {
             formationDiv.appendChild(div)
         })
     })
-
-    nwui.tabs.displayTab({
-        selector: `#${db[0].techname}`
-    });
 }
 
 async function showServices() {
@@ -302,23 +244,24 @@ async function showServices() {
 
     const services = await fetch("json/services.json").then(r => r.json());
 
-    nwui.headings.create({
+    Heading.create({
         parent: "main",
         level: 1,
         content: "Services"
     });
 
-    nwui.tabs.create({
+    Tabs.create({
         parent: "main",
-        id: "services"
+        id: "services",
+        tabs: []
     });
 
     services.forEach(service => {
-        nwui.tabs.addTab({
+        Tabs.addTab({
             id: service.techname,
             title: service.name,
             image: `img/services/${service.techname}.svg`,
-            parent: "#services",
+            parent: "services",
             innerHTML: ""
         })
 
@@ -330,13 +273,8 @@ async function showServices() {
             list.appendChild(list_item)
         })
 
-        const tab = document.querySelector(`#${service.techname}`);
+        const tab = document.querySelector(`.tabs .contents .content[data-id=${service.techname}]`);
         tab.appendChild(list);
-    });
-
-
-    nwui.tabs.displayTab({
-        selector: `#${services[0].techname}`
     });
 }
 
@@ -348,13 +286,13 @@ async function showFare() {
         content: ""
     })
 
-    nwui.headings.create({
+    Heading.create({
         level: 1,
         parent: "main",
         content: "Fare"
     });
 
-    nwui.tabs.create({
+    Tabs.create({
         parent: "main",
         id: "fare",
         tabs: [
@@ -397,7 +335,7 @@ async function showFare() {
         ]
     });
 
-    const prices = document.querySelector("#tickets table tbody");
+    const prices = document.querySelector("[data-id=tickets] table tbody");
 
     for (let row = 1; row < 16; row++) {
         const tr = document.createElement("tr");
@@ -423,7 +361,7 @@ async function showFare() {
 
     const db = await fetch("json/fare.json").then(r => r.json());
 
-    const types = document.querySelector("#tickets_types table tbody");
+    const types = document.querySelector("[data-id=tickets_types] table tbody");
     db.tickets_types.forEach(element => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -434,11 +372,6 @@ async function showFare() {
 
         types.appendChild(tr)
     });
-
-
-    nwui.tabs.displayTab({
-        selector: ""
-    })
 }
 
 async function showAbout() {
@@ -449,13 +382,13 @@ async function showAbout() {
         content: ""
     })
 
-    nwui.headings.create({
+    Heading.create({
         level: 1,
         parent: "main",
         content: "About"
     });
 
-    nwui.tabs.create({
+    tabs.create({
         id: "about",
         parent: "main",
         tabs: [
@@ -496,13 +429,13 @@ async function showAbout() {
         <li>${element}</li>
     `).join("")
 
-    nwui.timeline.create({
+    timeline.create({
         parent: "#history",
         id: "timeline"
     });
 
     db.history.forEach(event => {
-        nwui.timeline.addEvent({
+        timeline.addEvent({
             parent: "#timeline",
             date: event.date,
             description: event.description
@@ -513,29 +446,31 @@ async function showAbout() {
 async function showHelp() {
     vorxel.scrollUp();
     vorxel.setTitle({ title: "Help - Nether Republic Transport" });
-    vorxel.setHTML({ selector: "main", content: "0" });
+    vorxel.setHTML({ selector: "main", content: "" });
 
     const help = await fetch("json/help.json").then(r => r.json());
 
-    nwui.headings.create({
+    Heading.create({
         level: 1,
         parent: "main",
         content: "Help"
     });
 
-    nwui.tabs.create({
+    Tabs.create({
         id: "help",
-        parent: "main"
+        parent: "main",
+        tabs: []
     });
+    
 
     for (const helpPage of help) {
         const file = await fetch(`help/${helpPage.techname}.md`).then(r => r.text());
-        const html = marked.parse(file);
+        const html = App.parseMarkdown({ input: file });
 
-        nwui.tabs.addTab({
+        Tabs.addTab({
             id: helpPage.techname,
             title: helpPage.name,
-            parent: "#help",
+            parent: "help",
             innerHTML: html
         });
     };
