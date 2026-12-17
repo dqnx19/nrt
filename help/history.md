@@ -1,0 +1,8 @@
+- **November 2024** – Created.
+- **April 2025** – Created a website using Google Sites.
+- **July 2025** – Rebuilt the entire website from scratch using custom HTML and CSS and published it to Netlify, replacing Google Sites.
+- **August 2025** – Added support for phones.
+- **April 2026** – Changed the URL from `srt0.netlify.app` to `sigma-republic-transport.netlify.app`.
+- **16 May 2026** – Joined the Nether ecosystem and changed the domain to `srt.nether.click`.
+- **8 June 2026** – Started using Vorxel.js as the main and only page framework.
+- **20 June 2026** – Changed the name from Sigma Republic Transport to Nether Republic Transport.

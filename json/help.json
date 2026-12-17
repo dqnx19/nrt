@@ -6,5 +6,17 @@
     {
         "techname": "rolling-stock-classes",
         "name": "Rolling stock classes"
+    },
+    {
+        "techname": "what-is-nrt",
+        "name": "What is Nether Republic Transport"
+    },
+    {
+        "techname": "build-on",
+        "name": "Build on"
+    },
+    {
+        "techname": "history",
+        "name": "History"
     }
 ]

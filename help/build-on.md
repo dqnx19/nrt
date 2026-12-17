@@ -1,0 +1,3 @@
+- HTML5
+- CSS3
+- JavaScript ES13/ES2022 (or newer)

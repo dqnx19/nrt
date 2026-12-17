@@ -45,7 +45,6 @@ Footer.create({
         { image: "img/links-icons/vehicles.svg", onclick: () => showVehicles() },
         { image: "img/links-icons/services.svg", onclick: () => showServices() },
         { image: "img/links-icons/fare.svg", onclick: () => showFare() },
-        { image: "img/links-icons/about.svg", onclick: () => showAbout() },
         { image: "img/links-icons/help.svg", onclick: () => showHelp() }
     ]
 });
@@ -59,7 +58,6 @@ window.showConnectionTypes = showConnectionTypes;
 window.showVehicles = showVehicles;
 window.showServices = showServices;
 window.showFare = showFare;
-window.showAbout = showAbout;
 window.showHelp = showHelp;
 
 async function showHome() {
@@ -371,75 +369,6 @@ async function showFare() {
         `;
 
         types.appendChild(tr)
-    });
-}
-
-async function showAbout() {
-    vorxel.scrollUp();
-    vorxel.setTitle({ title: "About - Nether Republic Transport" });
-    vorxel.setHTML({
-        selector: "main",
-        content: ""
-    })
-
-    Heading.create({
-        level: 1,
-        parent: "main",
-        content: "About"
-    });
-
-    tabs.create({
-        id: "about",
-        parent: "main",
-        tabs: [
-            {
-                id: "what_is_nether_republic_transport",
-                title: "What is Nether Republic Transport",
-                innerHTML: `
-                    <ul></ul>
-                `
-            },
-            {
-                id: "build_on",
-                title: "Build On",
-                innerHTML: `
-                    <ul></ul>
-                `
-            },
-            {
-                id: "history",
-                title: "History",
-                innerHTML: `
-                    <div class="timeline"></div>
-                `
-            }
-        ]
-    });
-
-    const db = await fetch("json/about.json").then(r => r.json());
-
-    const what_is = document.querySelector("#what_is_nether_republic_transport ul");
-    const build_on = document.querySelector("#build_on ul");
-
-    what_is.innerHTML = db.what_is_nrt.data.map(element => `
-        <li>${element}</li>
-    `).join("")
-
-    build_on.innerHTML = db.build_on.data.map(element => `
-        <li>${element}</li>
-    `).join("")
-
-    timeline.create({
-        parent: "#history",
-        id: "timeline"
-    });
-
-    db.history.forEach(event => {
-        timeline.addEvent({
-            parent: "#timeline",
-            date: event.date,
-            description: event.description
-        })
     });
 }
 

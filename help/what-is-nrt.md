@@ -1,0 +1,5 @@
+- The backbone of transportation in the Nether Republic.
+- National operator of train, metro and tram tracks.
+- National carrier of trains, metro and trams.
+- Public roads operator.
+- Only NRT-operated vehicles are considered official.
