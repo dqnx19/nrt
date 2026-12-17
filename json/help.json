@@ -18,5 +18,13 @@
     {
         "techname": "history",
         "name": "History"
+    },
+    {
+        "techname": "tickets",
+        "name": "Tickets"
+    },
+    {
+        "techname": "tickets-types",
+        "name": "Ticket Types"
     }
 ]
