@@ -5,8 +5,8 @@ const crypto = require("crypto");
 const path = require('path');
 
 const home = homedir();
-const directory = process.argv[2] || `${home}/.nrt`;
-const port = process.argv[3] || 3000;
+const directory = `${home}/.nrt`;
+const port = 3000;
 
 const app = express();
 app.use(express.json());
