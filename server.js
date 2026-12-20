@@ -22,6 +22,11 @@ const generateToken = () => {
     return crypto.randomBytes(32).toString("hex");
 };
 
+fs.mkdirSync(`${directory}/database/users`, { recursive: true });
+if (!fs.existsSync(`${directory}/database/sessions.json`)) {
+    fs.writeFileSync(`${directory}/database/sessions.json`, "{}");
+};
+
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
@@ -44,9 +49,6 @@ app.post("/api/register", (req, res) => {
         tickets: [],
     }
 
-
-    fs.mkdirSync(`${directory}/database/users`, { recursive: true });
-
     const userPath = `${directory}/database/users/${username}.json`;
     if (fs.existsSync(userPath)) {
         return res.status(409).json({
@@ -68,10 +70,6 @@ app.post("/api/login", (req, res) => {
             error: "User does not exists"
         });
     }
-
-    if (!fs.existsSync(`${directory}/database/sessions.json`)) {
-        fs.writeFileSync(`${directory}/database/sessions.json`, "{}");
-    };
 
     const user = JSON.parse(fs.readFileSync(userPath))
 
