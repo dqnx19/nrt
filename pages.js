@@ -10,7 +10,9 @@ import * as Main from "https://web-ui.nether.click/components/js/Main.js";
 import * as Footer from "https://web-ui.nether.click/components/js/Footer.js";
 import * as TrainFormation from "https://web-ui.nether.click/components/js/TrainFormation.js";
 import * as Table from "https://web-ui.nether.click/components/js/Table.js";
-
+import * as Text from "https://web-ui.nether.click/components/js/Text.js"
+import * as Button from "https://web-ui.nether.click/components/js/Button.js"
+import * as Popup from "https://web-ui.nether.click/components/js/Popup.js"
 
 App.useStyles();
 Heading.useStyles();
@@ -22,6 +24,9 @@ Main.useStyles();
 Footer.useStyles();
 TrainFormation.useStyles();
 Table.useStyles();
+Text.useStyles();
+Button.useStyles();
+Popup.useStyles();
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
@@ -90,7 +95,7 @@ async function showHome() {
     });
 }
 
-function showAccount() {
+async function showAccount() {
     vorxel.scrollUp();
     vorxel.setTitle({ title: "Account - Nether Republic Transport" });
     vorxel.setHTML({
@@ -102,7 +107,202 @@ function showAccount() {
         level: 1,
         parent: "main",
         content: "Account"
-    })
+    });
+
+    const style = document.createElement("style");
+    style.textContent = `
+            form {
+                display: flex;
+                flex-direction: column;
+                background-color: #0c0000;
+                padding: 10px;
+            }
+
+            input {
+                background-color: #444444;
+            }
+        `
+    document.head.appendChild(style);
+
+    const getStatus = async () => {
+        const response = await fetch("/api/status", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                token: localStorage.getItem("token")
+            })
+        }).then(data => data.json())
+
+        console.log(response)
+        return response;
+    };
+
+    const status = await getStatus();
+
+    if (!status.validSession) {
+        Text.create({
+            parent: "main",
+            objects: [
+                {
+                    type: "paragraph",
+                    text: "No user signed in"
+                }
+            ]
+        });
+
+
+
+        const signInForm = document.createElement("form");
+        document.querySelector("main").appendChild(signInForm);
+
+        const signInUsername = document.createElement("input");
+        signInUsername.placeholder = "Username (Sign in)";
+        signInForm.appendChild(signInUsername);
+
+        const signInPassword = document.createElement("input");
+        signInPassword.placeholder = "Password (Sign in)";
+        signInForm.appendChild(signInPassword);
+
+
+        const signUpForm = document.createElement("form");
+        document.querySelector("main").appendChild(signUpForm);
+
+        const signUpUsername = document.createElement("input");
+        signUpUsername.placeholder = "Username (Sign up)";
+        signUpForm.appendChild(signUpUsername);
+
+        const signUpPassword = document.createElement("input");
+        signUpPassword.placeholder = "Password (Sign up)";
+        signUpForm.appendChild(signUpPassword);
+
+        Button.create({
+            text: "Sign in",
+            parent: "main",
+            onclick: async () => {
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: signInUsername.value,
+                        password: signInPassword.value
+                    })
+                })
+
+                const data = await response.json();
+                localStorage.setItem("token", data.key);
+
+                showAccount();
+            }
+        })
+
+        Button.create({
+            text: "Sign up",
+            parent: "main",
+            onclick: async () => {
+                const response = await fetch("/api/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: signUpUsername.value,
+                        password: signUpPassword.value
+                    })
+                })
+
+                showAccount()
+            }
+        })
+    }
+
+    if (status.validSession) {
+        const ticketForm = document.createElement("form");
+        document.querySelector("main").appendChild(ticketForm);
+
+        const zonesInput = document.createElement("input");
+        zonesInput.placeholder = "zones";
+        ticketForm.appendChild(zonesInput);
+
+        const zoneMarkedInput = document.createElement("input");
+        zoneMarkedInput.placeholder = "Zone marked";
+        ticketForm.append(zoneMarkedInput);
+
+        const dateMarkedInput = document.createElement("input");
+        dateMarkedInput.placeholder = "Date marked";
+        ticketForm.append(dateMarkedInput);
+
+        const timeMarkedInput = document.createElement("input");
+        timeMarkedInput.placeholder = "Time marked";
+        ticketForm.append(timeMarkedInput);
+
+        Button.create({
+            text: "Buy ticket",
+            parent: "main",
+            onclick: async () => {
+                await fetch("/api/buy-ticket", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        token: localStorage.getItem("token"),
+                        zones: zonesInput.value,
+                        zone_marked: zoneMarkedInput.value,
+                        date_marked: dateMarkedInput.value,
+                        time_marked: timeMarkedInput.value
+                    })
+                })
+                showAccount();
+            }
+        })
+
+        const ticketsTable = document.createElement("table");
+        document.querySelector("main").appendChild(ticketsTable);
+
+        const tickets = await fetch("/api/get-tickets", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                token: localStorage.getItem("token")
+            })
+        }).then(data => data.json());
+
+        tickets.forEach(ticket => {
+            const tableRow = document.createElement("tr");
+            ticketsTable.appendChild(tableRow);
+
+            tableRow.innerHTML = `
+            <td>${ticket.zones} zone(s)</td>
+            <td>${ticket.zone_marked} zone marked<td>
+            <td>${ticket.date_marked} date marked<td>
+            <td>${ticket.time_marked} time marked<td>
+        `
+        });
+
+        Button.create({
+            text: "Log out",
+            parent: "main",
+            onclick: async () => {
+                const response = await fetch("/api/logout", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        token: localStorage.getItem("token")
+                    })
+                });
+
+                showAccount();
+            }
+        });
+    }
 }
 
 async function showConnectionTypes() {
@@ -294,7 +494,7 @@ async function showHelp() {
         parent: "main",
         tabs: []
     });
-    
+
 
     for (const helpPage of help) {
         const file = await fetch(`help/${helpPage.techname}.md`).then(r => r.text());

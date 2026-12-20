@@ -1,0 +1,23 @@
+{
+  "name": "nrt",
+  "version": "1.0.0",
+  "description": "<img src=\"img/screenshots/home-page.png\">",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dqnx19/nrt.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dqnx19/nrt/issues"
+  },
+  "homepage": "https://github.com/dqnx19/nrt#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
