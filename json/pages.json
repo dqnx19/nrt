@@ -20,11 +20,6 @@
         "func": "showServices()"
     },
     {
-        "techname": "fare",
-        "name": "Fare",
-        "func": "showFare()"
-    },
-    {
         "techname": "help",
         "name": "Help",
         "func": "showHelp()"

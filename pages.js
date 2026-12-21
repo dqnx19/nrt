@@ -49,7 +49,6 @@ Footer.create({
         { image: "img/links-icons/connection-types.svg", onclick: () => showConnectionTypes() },
         { image: "img/links-icons/vehicles.svg", onclick: () => showVehicles() },
         { image: "img/links-icons/services.svg", onclick: () => showServices() },
-        { image: "img/links-icons/fare.svg", onclick: () => showFare() },
         { image: "img/links-icons/help.svg", onclick: () => showHelp() }
     ]
 });
@@ -62,7 +61,6 @@ window.showAccount = showAccount;
 window.showConnectionTypes = showConnectionTypes;
 window.showVehicles = showVehicles;
 window.showServices = showServices;
-window.showFare = showFare;
 window.showHelp = showHelp;
 
 async function showHome() {
