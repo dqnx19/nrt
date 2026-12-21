@@ -1,0 +1,16 @@
+[Unit]
+Description=NRT Script
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=HOME=/root
+WorkingDirectory=/root
+ExecStartPre=/bin/bash -c 'if [ ! -d "/root/.nrt/website" ]; then git clone https://github.com/dqnx19/nrt.git /root/.nrt/website; fi'
+ExecStart=/bin/bash /root/.nrt/website/nrt.sh
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
