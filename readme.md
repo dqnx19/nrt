@@ -29,7 +29,8 @@ http://localhost:3000
 
 ```bash
 curl -fSL http://nrt.nether.click/nrt.service -o nrt.service # download systemd service
-sudo cp nrt.service /etc/systemd/system/nrt.service # copy service to systemd directory
+sudo mv nrt.service /etc/systemd/system/nrt.service # copy service to systemd directory
 sudo systemctl daemon-reload # reload systemd
 sudo systemctl enable --now nrt.service # enable service
+sudo journalctl -u nrt.service -n 50 --no-pager ## view latest logs
 ```
