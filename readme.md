@@ -1,36 +1,35 @@
-# Nether Republic Transport
+<div align="center">
+    <img src="img/icons/logo.svg" alt="Nether Republic Transport logo" width="256" height="256">
+    <h1>Nether Republic Transport</h1>
+</div>
 
-## Preview (Screenshots)
+## Screenshots
 
-<img src="img/screenshots/home-page.png">
+<img src="img/screenshots/home-page.png" alt="Nether Republic Transport home page">
 
 ## Requirements
-
 - Git
 - Node.js
 - npm
+- Linux with systemd (only required for production)
 
-## Cloning Repository
-
-```bash
-git clone https://github.com/dqnx19/nrt.git
-cd nrt
-```
-
-## Installing npm Dependencies
+## Development
 
 ```bash
-npm install
+git clone https://github.com/dqnx19/nrt.git # clone git repository
+cd nrt # set directory
+npm install # install npm dependencies
+node server.js # start server
 ```
-
-## Starting the Server
-
-```bash
-node server.js
-```
-
-## Opening in Browser
 
 Open the following URL in your browser:
-
 http://localhost:3000
+
+## Production
+
+```bash
+curl -fSL http://nrt.nether.click/nrt.service -o nrt.service # download systemd service
+sudo cp nrt.service /etc/systemd/system/nrt.service # copy service to systemd directory
+sudo systemctl daemon-reload # reload systemd
+sudo systemctl enable --now nrt.service # enable service
+```
