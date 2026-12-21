@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$HOME"
+cd "/root"
 pwd
 
-if [ ! -d "$HOME/.nrt/website" ]; then
-    git clone https://github.com/dqnx19/nrt.git "$HOME/.nrt/website"
+if [ ! -d "/root/.nrt/website" ]; then
+    git clone https://github.com/dqnx19/nrt.git "/root/.nrt/website"
 fi
 
-if [ ! -d "$HOME/.nrt/website/node_modules" ]; then
-    npm --prefix "$HOME/.nrt/website" install
+if [ ! -d "/root/.nrt/website/node_modules" ]; then
+    npm --prefix "/root/.nrt/website" install
 fi
 
 while true; do
-    /usr/bin/node "$HOME/.nrt/website/server.js" &
+    node "/root/.nrt/website/server.js" &
     SERVER_PID=$!
 
     sleep 300
@@ -21,5 +21,5 @@ while true; do
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
 
-    git -C "$HOME/.nrt/website" pull --ff-only
+    git -C "/root/.nrt/website" pull --ff-only
 done
