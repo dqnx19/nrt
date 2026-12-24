@@ -13,6 +13,7 @@ import * as Table from "https://resolvedui.nether.click/components/js/Table.js";
 import * as Text from "https://resolvedui.nether.click/components/js/Text.js"
 import * as Button from "https://resolvedui.nether.click/components/js/Button.js"
 import * as Popup from "https://resolvedui.nether.click/components/js/Popup.js"
+import * as Form from "https://resolvedui.nether.click/components/js/Form.js"
 
 App.useStyles();
 Heading.useStyles();
@@ -27,6 +28,7 @@ Table.useStyles();
 Text.useStyles();
 Button.useStyles();
 Popup.useStyles();
+Form.useStyles();
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
@@ -106,21 +108,6 @@ async function showAccount() {
         parent: "main",
         content: "Account"
     });
-
-    const style = document.createElement("style");
-    style.textContent = `
-            form {
-                display: flex;
-                flex-direction: column;
-                background-color: #0c0000;
-                padding: 10px;
-            }
-
-            input {
-                background-color: #444444;
-            }
-        `
-    document.head.appendChild(style);
 
     const getStatus = async () => {
         const response = await fetch("/api/status", {
