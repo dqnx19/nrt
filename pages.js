@@ -212,6 +212,10 @@ async function showAccount() {
         zonesInput.placeholder = "zones";
         ticketForm.appendChild(zonesInput);
 
+        const typeInput = document.createElement("input");
+        typeInput.placeholder = "type";
+        ticketForm.appendChild(typeInput);
+
         const zoneMarkedInput = document.createElement("input");
         zoneMarkedInput.placeholder = "Zone marked";
         ticketForm.append(zoneMarkedInput);
@@ -236,6 +240,7 @@ async function showAccount() {
                     body: JSON.stringify({
                         token: localStorage.getItem("token"),
                         zones: zonesInput.value,
+                        type: typeInput.value,
                         zone_marked: zoneMarkedInput.value,
                         date_marked: dateMarkedInput.value,
                         time_marked: timeMarkedInput.value
@@ -264,6 +269,7 @@ async function showAccount() {
 
             tableRow.innerHTML = `
             <td>${ticket.zones} zone(s)</td>
+            <td>${ticket.type} type</td>
             <td>${ticket.zone_marked} zone marked<td>
             <td>${ticket.date_marked} date marked<td>
             <td>${ticket.time_marked} time marked<td>

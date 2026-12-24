@@ -115,6 +115,7 @@ app.post("/api/logout", (req, res) => {
 app.post("/api/buy-ticket", (req, res) => {
     const token = req.body.token;
     const zones = req.body.zones;
+    const type = req.body.type;
     const zone_marked = req.body.zone_marked;
     const date_marked = req.body.date_marked;
     const time_marked = req.body.time_marked;
@@ -133,6 +134,7 @@ app.post("/api/buy-ticket", (req, res) => {
 
     const ticket = {
         zones: zones,
+        type: type,
         zone_marked: zone_marked,
         date_marked: date_marked,
         time_marked: time_marked
