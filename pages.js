@@ -1,18 +1,18 @@
 import * as vorxel from "https://vorxel.nether.click/vorxel/vorxel.js";
 
-import * as App from "https://web-ui.nether.click/components/js/App.js";
-import * as Heading from "https://web-ui.nether.click/components/js/Heading.js";
-import * as Cards from "https://web-ui.nether.click/components/js/Cards.js";
-import * as Tabs from "https://web-ui.nether.click/components/js/Tabs.js";
-import * as DetailsPanel from "https://web-ui.nether.click/components/js/DetailsPanel.js";
-import * as Header from "https://web-ui.nether.click/components/js/Header.js";
-import * as Main from "https://web-ui.nether.click/components/js/Main.js";
-import * as Footer from "https://web-ui.nether.click/components/js/Footer.js";
-import * as TrainFormation from "https://web-ui.nether.click/components/js/TrainFormation.js";
-import * as Table from "https://web-ui.nether.click/components/js/Table.js";
-import * as Text from "https://web-ui.nether.click/components/js/Text.js"
-import * as Button from "https://web-ui.nether.click/components/js/Button.js"
-import * as Popup from "https://web-ui.nether.click/components/js/Popup.js"
+import * as App from "https://resolvedui.nether.click/components/js/App.js";
+import * as Heading from "https://resolvedui.nether.click/components/js/Heading.js";
+import * as Cards from "https://resolvedui.nether.click/components/js/Cards.js";
+import * as Tabs from "https://resolvedui.nether.click/components/js/Tabs.js";
+import * as DetailsPanel from "https://resolvedui.nether.click/components/js/DetailsPanel.js";
+import * as Header from "https://resolvedui.nether.click/components/js/Header.js";
+import * as Main from "https://resolvedui.nether.click/components/js/Main.js";
+import * as Footer from "https://resolvedui.nether.click/components/js/Footer.js";
+import * as TrainFormation from "https://resolvedui.nether.click/components/js/TrainFormation.js";
+import * as Table from "https://resolvedui.nether.click/components/js/Table.js";
+import * as Text from "https://resolvedui.nether.click/components/js/Text.js"
+import * as Button from "https://resolvedui.nether.click/components/js/Button.js"
+import * as Popup from "https://resolvedui.nether.click/components/js/Popup.js"
 
 App.useStyles();
 Heading.useStyles();
